@@ -126,7 +126,7 @@ content     userchrome      ./
 
 content     userscripts     chrome/content/JS/
 
-skin        exampletheme    exampletheme            chrome/skin/
+skin        exampletheme    sample                  chrome/skin/
 content     exampletheme    chrome/content          contentaccessible=yes
 ```
 
