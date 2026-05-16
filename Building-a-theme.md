@@ -73,7 +73,7 @@ A version string identifying the version of the skin.
  
 <em:version>0.4.1.20260515</em:version>
 ```
-### targetApplication
+#### targetApplication
 An object specifying a browser, meaning the theme will work with the browser identified by the id property (`em:id`) specified, the minimum version (`<em:minVersion>`) up to the maximum version (`<em:maxVersion>`). All three of these properties are required.
 
 The `minVersion` and `maxVersion` must be specified for the theme to be valid.
