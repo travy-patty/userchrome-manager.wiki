@@ -8,7 +8,6 @@ The following theme has the following content structure:
 example_theme/
              /install.rdf
              /chrome.manifest
-             /chrome.sys.mjs
              /userChrome.css
              /chrome/
                     /content/
@@ -152,7 +151,7 @@ The userChrome Stylesheets (`userChrome.css` and `userContent.css`) on the root 
 
 You can put all your CSS styling in these respective files, or for organizing purposes use `@import` to the `/chrome/` folder.
 
-## Create a Chrome import script
+## Create a Chrome import script (optional)
 `chrome.sys.mjs` is for executing code before the browser UI starts, for example registering additional chrome manifests or setting config preferences.
 
 The file should be a blank template:
