@@ -9,12 +9,17 @@ example_theme/
              /install.rdf
              /chrome.manifest
              /chrome.sys.mjs
-             /icon.png
-             /preview.png
              /userChrome.css
              /chrome/
+                    /content/
+                            /JS/
+                               /example.uc.js
+                    /skin/
+                         /example.css
 ```
 We'll want to generally keep the file structure similar to the one above.
+
+Placing a `preivew.png` and `icon.png` will be automatically detected in the Options window and is optional.
 
 ## Create the Install Manifest
 Open the file called `install.rdf` that's at the top of your theme's folder hierarchy and you should see the following template:
@@ -122,9 +127,9 @@ The Chrome Manifest is the file that helps maps these Chrome URIs to your theme'
 
 Open the file called `chrome.manifest` and you should see the following:
 ```
-content     userchrome      ./
+content     userchrome                              ./
 
-content     userscripts     chrome/content/JS/
+content     userscripts                             chrome/content/JS/
 
 skin        exampletheme    sample                  chrome/skin/
 content     exampletheme    chrome/content          contentaccessible=yes
@@ -134,7 +139,7 @@ content     exampletheme    chrome/content          contentaccessible=yes
 
 `content userscripts` - maps userScripts to `chrome://userscripts/content/` for fx-autoconfig to import them and be used in Firefox.
 
-`skin exampletheme exampletheme` - maps CSS and images to `chrome://exampletheme/content/`, the third column needs to match your theme's `internalName` value from the install manifest above.
+`skin exampletheme sample` - maps CSS and images to `chrome://exampletheme/content/`, the third column needs to match your theme's `internalName` value from the install manifest above.
 
 `content exampletheme` - maps other files such as XHTML pages and windows to `chrome://exampletheme/content` to be able to be used to import XHTML, JS, CSS or other files.
 
@@ -156,7 +161,7 @@ The file should be a blank template:
 }
 ```
 
-If you do not require this, leave this blank.
+This is a optional file to create.
 
 ## Test
 userChrome Manager options should detect folders in the `themes` folder with a valid `install.rdf`. You can test the theme by applying it with the "Use Themes" button when selecting on it.
