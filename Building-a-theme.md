@@ -163,7 +163,7 @@ The file should be a blank template:
 This is a optional file to create.
 
 ## Test
-userChrome Manager options should detect folders in the `themes` folder with a valid `install.rdf`. You can move the folder of your theme to the `1themes` folder to install it. You can test the theme by applying it with the "Use Themes" button when selecting on it.
+userChrome Manager options should detect folders in the `themes` folder with a valid `install.rdf`. You can move the folder of your theme to the `themes` folder to install it. You can test the theme by applying it with the "Use Themes" button when selecting on it.
 
 You can now go back and create additional changes to your theme, restart Firefox and clear cache to see your updates.
 
