@@ -74,6 +74,97 @@ A version string identifying the version of the skin.
 <em:version>0.4.1.20260515</em:version>
 ```
 #### targetApplication
-An object specifying a browser, meaning the theme will work with the browser identified by the id property (`em:id`) specified, the minimum version (`<em:minVersion>`) up to the maximum version (`<em:maxVersion>`). All three of these properties are required.
+An object specifying a browser, meaning the theme will work with the browser identified by the id property (`em:id`) specified, the minimum version (`<em:minVersion>`) up to the maximum version (`<em:maxVersion>`). Adding the id property will make the theme only compatible with the browser name that was set, excluding this property will allow all browsers to be compatible.
 
 The `minVersion` and `maxVersion` must be specified for the theme to be valid.
+
+
+**Examples**
+```rdf
+<!-- Only loads in "Nocturne" browser -->
+<em:targetApplication>
+    <Description>
+        <em:id>Nocturne</em:id>
+        <em:minVersion>140.0</em:minVersion>
+        <em:maxVersion>*</em:maxVersion>
+    </Description>
+</em:targetApplication>
+```
+
+#### excludeApplication
+An object specifying browsers to be excluded from being compatible with the theme, with the excluded browser being identified with the id property.
+
+**Examples**
+```rdf
+<!-- All browsers except LibreWolf -->
+<em:excludeApplication>
+    <Description>
+        <em:id>LibreWolf</em:id>
+    </Description>
+</em:excludeApplication>
+```
+
+#### name
+The name of the theme; intended for display in the UI.
+
+#### internalName
+The internal name of the theme; intended for the manager's codebase to handle themes.
+
+#### description
+A short description of the theme - intended for display in the user interface. This description should fit on one short line of text.
+
+#### creator
+The name of the creator/principal developer - intended for display in the user interface.
+
+#### homepageURL
+A link to the add-on's home page - intended for display in the user interface.
+
+## Create a Chrome Manifest
+The Chrome Manifest is the file that helps maps these Chrome URIs to your theme's files.
+
+Open the file called `chrome.manifest` and you should see the following:
+```
+content     userchrome      ./
+
+content     userscripts     chrome/content/JS/
+
+skin        exampletheme    exampletheme            chrome/skin/
+content     exampletheme    chrome/content          contentaccessible=yes
+```
+
+`content userchrome` - **REQUIRED** maps the theme files (e.g. `install.rdf` and `chrome.sys.mjs`) to `chrome://userchrome/content/` where userChrome Manager can import them to be used in Firefox.
+
+`content userscripts` - maps userScripts to `chrome://userscripts/content/` for fx-autoconfig to import them and be used in Firefox.
+
+`skin exampletheme exampletheme` - maps CSS and images to `chrome://exampletheme/content/`, the third column needs to match your theme's `internalName` value from the install manifest above.
+
+`content exampletheme` - maps other files such as XHTML pages and windows to `chrome://exampletheme/content` to be able to be used to import XHTML, JS, CSS or other files.
+
+## Create a userChrome stylesheets
+The userChrome Stylesheets (`userChrome.css` and `userContent.css`) on the root of the theme's folder is what userChrome Manager uses to register the theme's styling.
+
+`userChrome.css` - Modifies the browser's UI and not the page content.
+
+`userContent.css` - Modifies internal pages such as `about:config` and `about:newtab`
+
+You can put all your CSS styling in these respective files, or for organizing purposes use `@import` to the `/chrome/` folder.
+
+## Create a Chrome import script
+`chrome.sys.mjs` is for executing code before the browser UI starts, for example registering additional chrome manifests or setting config preferences.
+
+The file should be a blank template:
+```js
+{
+}
+```
+
+If you do not require this, leave this blank.
+
+## Test
+userChrome Manager options should detect folders in the `themes` folder with a valid `install.rdf`. You can test the theme by applying it with the "Use Themes" button when selecting on it.
+
+You can now go back and create additional changes to your theme, restart Firefox and clear cache to see your updates.
+
+
+## Package
+Now that your theme work's you can package it and distibuting it by zipping up the **contents** of your theme folder as a ZIP.
