@@ -34,10 +34,8 @@ Open the file called `install.rdf` that's at the top of your theme's folder hier
 
         <!-- Target Application this theme can install into,
         with minimum and maximum supported versions. -->
-        <!-- Firefox -->
         <em:targetApplication>
             <Description>
-                <em:id>Firefox</em:id>
                 <em:minVersion>140.0</em:minVersion>
                 <em:maxVersion>*</em:maxVersion>
             </Description>
