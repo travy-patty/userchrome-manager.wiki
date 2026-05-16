@@ -1,4 +1,4 @@
-While you can begin with any theme made for userChrome Manager, we will take you through the steps to build a very basic theme - one which updates color of the text in the Menu Bar in Firefox.
+While you can begin with any theme made for userChrome Manager, we will take you through the steps to build a very basic theme using an example theme.
 
 ## Setting up the Development Environment
 Themes are folders inside the `themes` folder, then packaged and distributed through ZIP file archives. To start, we can use the `example_theme` folder that is supplied in the root of this repository.
@@ -164,7 +164,7 @@ The file should be a blank template:
 This is a optional file to create.
 
 ## Test
-userChrome Manager options should detect folders in the `themes` folder with a valid `install.rdf`. You can test the theme by applying it with the "Use Themes" button when selecting on it.
+userChrome Manager options should detect folders in the `themes` folder with a valid `install.rdf`. You can move the folder of your theme to the `1themes` folder to install it. You can test the theme by applying it with the "Use Themes" button when selecting on it.
 
 You can now go back and create additional changes to your theme, restart Firefox and clear cache to see your updates.
 
